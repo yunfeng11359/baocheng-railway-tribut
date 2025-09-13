@@ -1,0 +1,283 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>向宝成铁路烈士献花</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', serif;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(50,50,50,0.5)" stroke-width="1"/></svg>');
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+
+        .container {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            margin-top: 20px;
+            border: 1px solid rgba(100, 100, 100, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #d4af37;
+            border-radius: 3px;
+        }
+
+        .railway-elements {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .railway-track {
+            width: 200px;
+            height: 20px;
+            background: linear-gradient(to right, #555 0%, #777 50%, #555 100%);
+            position: relative;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .railway-track::before,
+        .railway-track::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background: #333;
+            top: 0;
+        }
+
+        .railway-track::before {
+            left: 20px;
+        }
+
+        .railway-track::after {
+            right: 20px;
+        }
+
+        .locomotive {
+            font-size: 3em;
+            color: #d4af37;
+            margin: 0 20px;
+            animation: move 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes move {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        .content {
+            text-align: center;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .flower-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .flower-button {
+            background: linear-gradient(45deg, #d4af37, #b8860b);
+            color: #1a1a1a;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .flower-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .flower-counter {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .flowers-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+
+        .flower {
+            font-size: 2em;
+            margin: 5px;
+            animation: fadeIn 0.5s ease-in;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .memorial-text {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #d4af37;
+        }
+
+        .memorial-text h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .memorial-text p {
+            color: #e0e0e0;
+        }
+
+        .railway-milestone {
+            display: inline-block;
+            background: #333;
+            color: #d4af37;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 10px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            border: 1px solid #555;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .locomotive {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>向宝成铁路烈士献花</h1>
+        
+        <div class="railway-elements">
+            <div class="railway-track"></div>
+            <div class="locomotive">🚂</div>
+            <div class="railway-track"></div>
+        </div>
+
+        <div class="content">
+            <p>在巍峨的秦岭与巴山之间，在险峻的蜀道之上，一条钢铁大动脉蜿蜒穿行。</p>
+            <p>这就是宝成铁路——中国第一条电气化铁路，更是无数建设者用青春、汗水和生命铸就的丰碑。</p>
+        </div>
+
+        <div class="memorial-text">
+            <h3>铭记历史</h3>
+            <p>1950年代，在新中国百废待兴的岁月里，数万名铁路建设者奔赴崇山峻岭。他们用最简陋的工具，在悬崖峭壁上凿路，在深山峡谷中架桥。塌方、滑坡、爆破事故……每推进一公里，都伴随着巨大的牺牲。</p>
+            <div class="railway-milestone">宝成铁路 K0+000</div>
+            <div class="railway-milestone">牺牲人数: 数百名建设者</div>
+            <div class="railway-milestone">修建时间: 1952-1956年</div>
+        </div>
+
+        <div class="flower-section">
+            <p>点击下方的按钮，向这些为新中国建设献出生命的英雄们献上一束鲜花：</p>
+            <button class="flower-button" onclick="addFlower()">献花致敬 🌹</button>
+            <div class="flower-counter">
+                已有 <span id="flowerCount">0</span> 人献花
+            </div>
+            <div class="flowers-display" id="flowersDisplay"></div>
+        </div>
+
+        <div class="content">
+            <p>他们用生命铺就了这条连接西南与西北的钢铁大道，让"蜀道难"成为了历史。</p>
+            <p>今天，当列车呼啸着穿过秦岭隧道，当汽笛声回荡在巴山蜀水间，我们永远铭记这些无名英雄。</p>
+            <p><strong>人民英雄永垂不朽！</strong></p>
+        </div>
+
+        <div class="railway-elements">
+            <div class="railway-track"></div>
+            <span style="color: #d4af37; margin: 0 10px;">🛤️</span>
+            <div class="railway-track"></div>
+        </div>
+    </div>
+
+    <script>
+        let flowerCount = 0;
+        const flowers = ['🌹', '🌸', '🌺', '🌻', '🌷', '💐'];
+        
+        function addFlower() {
+            flowerCount++;
+            document.getElementById('flowerCount').textContent = flowerCount;
+            
+            const flowersDisplay = document.getElementById('flowersDisplay');
+            const flower = document.createElement('span');
+            flower.className = 'flower';
+            flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            flowersDisplay.appendChild(flower);
+            
+            // 限制显示的花朵数量，避免页面过于拥挤
+            if (flowersDisplay.children.length > 30) {
+                flowersDisplay.removeChild(flowersDisplay.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>
